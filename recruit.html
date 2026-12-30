@@ -223,6 +223,7 @@ footer a:hover{color:var(--mint)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="/config.js"></script>
+<script src="/source.js"></script>
 <script src="/kakao-key.js"></script>
 <script>
 (function () {
@@ -518,6 +519,7 @@ footer a:hover{color:var(--mint)}
       distance_km: d != null ? Math.round(d * 100) / 100 : null
     };
     var btn = $('aBtn'); btn.disabled = true; btn.textContent = '제출 중…';
+    if (window.tbTagMessage) row.message = window.tbTagMessage(row.message);
     sb.from('submissions').insert(row).then(function (res) {
       if (res.error) {
         btn.disabled = false; btn.textContent = '지원서 제출';

@@ -346,7 +346,7 @@
                 var sc = s.status === '신규' ? 'new' : s.status === '진행중' ? 'progress' : 'done';
                 var tn = s.type ? s.type.replace(' 신청', '').replace('문의', '') : '-';
                 var date = new Date(s.created_at).toLocaleDateString('ko-KR');
-                html += '<tr><td><span class="badge ' + tc + '">' + esc(tn) + '</span></td><td>' + esc(s.name || '-') + '</td><td>' + esc(s.phone || '-') + '</td><td><span class="badge ' + sc + '">' + esc(s.status || '신규') + '</span></td><td>' + date + '</td><td><button class="btn btn-view" onclick="viewSub(' + s.id + ')">상세</button><button class="btn btn-del" onclick="delSub(' + s.id + ')">삭제</button></td></tr>';
+                html += '<tr><td><span class="badge ' + tc + '">' + esc(tn) + '</span></td><td>' + esc(s.name || '-') + (/^\[유입: ([^\]]+)\]/.test(s.message || '') ? '<br><small style="color:#808090">' + esc(RegExp.$1) + '</small>' : '') + '</td><td>' + esc(s.phone || '-') + '</td><td><span class="badge ' + sc + '">' + esc(s.status || '신규') + '</span></td><td>' + date + '</td><td><button class="btn btn-view" onclick="viewSub(' + s.id + ')">상세</button><button class="btn btn-del" onclick="delSub(' + s.id + ')">삭제</button></td></tr>';
             });
             tb.innerHTML = html;
         }
