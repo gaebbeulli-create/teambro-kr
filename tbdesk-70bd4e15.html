@@ -126,7 +126,7 @@
             <button data-tab="notice">📢 공지</button>
             <button data-tab="admins">👤 관리자</button>
             <button data-tab="settings">⚙️ 설정</button>
-            <a href="admin-recruit.html" style="padding:12px 20px;background:#16161f;border:2px solid #2dd4bf;border-radius:10px;color:#2dd4bf;font-size:.9rem;text-decoration:none">🏍️ 지점·라이더 모집</a>
+            <a href="tbdesk-70bd4e15-recruit.html" style="padding:12px 20px;background:#16161f;border:2px solid #2dd4bf;border-radius:10px;color:#2dd4bf;font-size:.9rem;text-decoration:none">🏍️ 지점·라이더 모집</a>
         </div>
         <div class="content">
             <div class="panel active" id="submissionsPanel">
@@ -346,7 +346,7 @@
                 var sc = s.status === '신규' ? 'new' : s.status === '진행중' ? 'progress' : 'done';
                 var tn = s.type ? s.type.replace(' 신청', '').replace('문의', '') : '-';
                 var date = new Date(s.created_at).toLocaleDateString('ko-KR');
-                html += '<tr><td><span class="badge ' + tc + '">' + tn + '</span></td><td>' + esc(s.name || '-') + '</td><td>' + esc(s.phone || '-') + '</td><td><span class="badge ' + sc + '">' + esc(s.status || '신규') + '</span></td><td>' + date + '</td><td><button class="btn btn-view" onclick="viewSub(' + s.id + ')">상세</button><button class="btn btn-del" onclick="delSub(' + s.id + ')">삭제</button></td></tr>';
+                html += '<tr><td><span class="badge ' + tc + '">' + esc(tn) + '</span></td><td>' + esc(s.name || '-') + '</td><td>' + esc(s.phone || '-') + '</td><td><span class="badge ' + sc + '">' + esc(s.status || '신규') + '</span></td><td>' + date + '</td><td><button class="btn btn-view" onclick="viewSub(' + s.id + ')">상세</button><button class="btn btn-del" onclick="delSub(' + s.id + ')">삭제</button></td></tr>';
             });
             tb.innerHTML = html;
         }
@@ -462,7 +462,7 @@
             var tb = document.getElementById('adminTable');
             if (!list.length) { tb.innerHTML = '<tr><td colspan="4"><div class="empty"><span>👤</span>관리자 없음</div></td></tr>'; return; }
             var html = '';
-            list.forEach(function(a) { html += '<tr><td>' + esc(a.admin_id) + '</td><td>' + esc(a.name || '-') + '</td><td><span class="badge ' + a.role + '">' + (a.role === 'master' ? '마스터' : '관리자') + '</span></td><td>' + (currentAdmin.role === 'master' && a.admin_id !== currentAdmin.admin_id ? '<button class="btn btn-del" onclick="delAdmin(' + a.id + ')">삭제</button>' : '') + '</td></tr>'; });
+            list.forEach(function(a) { html += '<tr><td>' + esc(a.admin_id) + '</td><td>' + esc(a.name || '-') + '</td><td><span class="badge ' + esc(a.role) + '">' + (a.role === 'master' ? '마스터' : '관리자') + '</span></td><td>' + (currentAdmin.role === 'master' && a.admin_id !== currentAdmin.admin_id ? '<button class="btn btn-del" onclick="delAdmin(' + a.id + ')">삭제</button>' : '') + '</td></tr>'; });
             tb.innerHTML = html;
         }
         document.getElementById('addAdminBtn').onclick = async function() {
